@@ -1,0 +1,31 @@
+[package]
+name = "power-tune"
+version = "1.0.0"
+edition = "2024"
+description = "CPU and GPU power, clocks and cooling for a ThinkPad T14 Gen 1 with an MX330"
+default-run = "power-tune"
+
+[lib]
+name = "power_tune"
+path = "src/lib.rs"
+
+[[bin]]
+name = "power-tune"
+path = "src/main.rs"
+
+[[bin]]
+name = "power-tune-helper"
+path = "src/bin/helper.rs"
+
+[dependencies]
+crossterm = "0.29.0"
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "x11", "default_fonts"] }
+libc = "0.2.192"
+libloading = "0.9.1"
+
+[profile.release]
+opt-level = 3
+lto = "off" # LTO adds ten minutes to the build and nothing noticeable here
+codegen-units = 4
+panic = "abort"
+strip = true

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Power Tune
+Comment=CPU and GPU power, clocks and cooling
+Exec=/usr/local/bin/power-tune
+Icon=utilities-system-monitor
+Categories=System;Settings;

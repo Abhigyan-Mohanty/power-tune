@@ -1,0 +1,4 @@
+#!/bin/sh
+# The firmware resets the power limits while the laptop sleeps, so put the saved ones back.
+[ "$1" = post ] && /usr/local/sbin/power-tune-helper apply | logger -t power-tune
+exit 0

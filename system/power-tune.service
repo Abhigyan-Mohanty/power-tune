@@ -1,0 +1,10 @@
+[Unit]
+Description=Apply the saved CPU and GPU settings (power-tune)
+After=display-manager.service power-profiles-daemon.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/power-tune-helper apply
+
+[Install]
+WantedBy=graphical.target
